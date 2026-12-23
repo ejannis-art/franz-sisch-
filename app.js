@@ -63,9 +63,70 @@
   }
   $("grammar-next").addEventListener("click",()=>{grammarIndex=(grammarIndex+1)%grammarDeck.length;renderGrammar()});
   $("grammar-filter").addEventListener("change",startGrammar);
-  document.querySelectorAll(".mode-tab").forEach(btn=>btn.addEventListener("click",()=>{const mode=btn.dataset.mode;document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b===btn));$("vocab-view").classList.toggle("hidden",mode!=="vocab");$("grammar-view").classList.toggle("hidden",mode!=="grammar")}));
+  document.querySelectorAll(".mode-tab").forEach(btn=>btn.addEventListener("click",()=>{const mode=btn.dataset.mode;document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b===btn));$("vocab-view").classList.toggle("hidden",mode!=="vocab");$("grammar-view").classList.toggle("hidden",mode!=="grammar");$("test-view").classList.toggle("hidden",mode!=="test")}));
   categorySelect.addEventListener("change",setupCards);directionSelect.addEventListener("change",()=>{renderCard();if(!$("quiz-panel").classList.contains("hidden"))startQuiz()});
   unitSelect.addEventListener("change",()=>{const available=Boolean(window.FRENCH_DATA.units[unitSelect.value]);if(!available){unitSelect.value="1";toast("Für diese Unité fehlen noch die Buchseiten.");return}setupCards();startGrammar();toast("Unité "+unitSelect.value+" ausgewählt")});
   $("reset-progress").addEventListener("click",()=>{points=0;correctTotal=0;stats();toast("Fortschritt zurückgesetzt")});
-  setupCards();startGrammar();stats();
+
+  const clozeBank=[
+    {pre:"J’ai envie ",answer:"de",post:" faire du karaté.",hint:"avoir envie … + Infinitiv"},
+    {pre:"Nous commençons ",answer:"à",post:" travailler.",hint:"commencer … + Infinitiv"},
+    {pre:"Il veut ",answer:"réussir",post:" au concours.",hint:"Vokabel: Erfolg haben"},
+    {pre:"Je prends ",answer:"l’air",post:" après les cours.",hint:"Vokabel: an die frische Luft gehen"},
+    {pre:"Elle est de bonne ",answer:"humeur",post:" aujourd’hui.",hint:"Vokabel: guter Laune sein"},
+    {pre:"Tu dois ",answer:"continuer",post:" à apprendre.",hint:"Vokabel: weitermachen"},
+    {pre:"Je ne veux voir ",answer:"personne",post:".",hint:"Verneinung: niemanden"},
+    {pre:"Il rêve ",answer:"de",post:" devenir auteur.",hint:"rêver … + Infinitiv"},
+    {pre:"Nous ",answer:"partageons",post:" nos projets.",hint:"Vokabel: partager – teilen (nous-Form)"},
+    {pre:"Elle réussit ",answer:"à",post:" gagner le concours.",hint:"réussir … + Infinitiv"},
+    {pre:"Je suis de mauvaise ",answer:"humeur",post:".",hint:"Vokabel: schlechte Laune"},
+    {pre:"Personne ",answer:"ne",post:" me comprend.",hint:"Verneinung: niemand …"}
+  ];
+  let activeCloze=[],testFinished=false;
+  function startClozeTest(){
+    const count=Number($("test-length").value);
+    activeCloze=shuffle(clozeBank).slice(0,count);testFinished=false;
+    $("test-results").innerHTML="";$("submit-test").disabled=false;$("submit-test").classList.remove("hidden");
+    $("test-progress-label").textContent="0 / "+activeCloze.length;$("test-progress").style.width="0%";
+    $("cloze-questions").innerHTML="";
+    activeCloze.forEach((q,i)=>{
+      const row=document.createElement("div");row.className="cloze-row";
+      const number=document.createElement("span");number.className="cloze-number";number.textContent=(i+1)+".";
+      const sentence=document.createElement("div");sentence.className="cloze-sentence";
+      const before=document.createElement("span");before.textContent=q.pre;
+      const input=document.createElement("input");input.className="cloze-input";input.type="text";input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-label","Lücke "+(i+1));input.dataset.index=String(i);
+      input.addEventListener("input",()=>updateClozeProgress());
+      const after=document.createElement("span");after.textContent=q.post;
+      sentence.append(before,input,after);row.append(number,sentence);$("cloze-questions").append(row);
+    });
+    $("test-work").classList.remove("hidden");$("test-work").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function updateClozeProgress(){
+    const inputs=[...document.querySelectorAll(".cloze-input")],filled=inputs.filter(i=>i.value.trim()).length;
+    $("test-progress-label").textContent=filled+" / "+inputs.length+" ausgefüllt";
+    $("test-progress").style.width=(filled/inputs.length*100)+"%";
+  }
+  function normalizeAnswer(s){return s.trim().toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[.!?;:,]/g,"").replace(/\\s+/g," ")}
+  function submitClozeTest(){
+    if(testFinished)return;
+    const inputs=[...document.querySelectorAll(".cloze-input")];let score=0;
+    inputs.forEach((input,i)=>{
+      const q=activeCloze[i],ok=normalizeAnswer(input.value)===normalizeAnswer(q.answer);
+      if(ok){score++;award();input.classList.add("cloze-correct")}else{input.classList.add("cloze-wrong")}
+      input.disabled=true;
+      const correction=document.createElement("p");correction.className="cloze-feedback "+(ok?"is-correct":"is-wrong");
+      correction.textContent=(ok?"✓ Richtig":"✗ Lösung: "+q.answer)+" · "+q.hint;
+      input.parentElement.parentElement.append(correction);
+    });
+    testFinished=true;$("submit-test").disabled=true;$("test-progress").style.width="100%";
+    const percent=Math.round(score/activeCloze.length*100);
+    const result=document.createElement("div");result.className="test-score";
+    const heading=document.createElement("h3");heading.textContent=score+" von "+activeCloze.length+" richtig – "+percent+" %";
+    const message=document.createElement("p");message.textContent=percent>=85?"Excellent ! Sehr gut vorbereitet.":percent>=60?"Bien joué ! Schau dir die markierten Lücken noch einmal an.":"Weiter üben lohnt sich – lies die Hinweise und starte einen neuen Versuch.";
+    result.append(heading,message);$("test-results").append(result);
+    $("submit-test").textContent="Ausgewertet";toast("Probe-Test beendet: "+score+"/"+activeCloze.length+" richtig");
+  }
+  $("start-test").addEventListener("click",startClozeTest);
+  $("submit-test").addEventListener("click",submitClozeTest);
+\n  setupCards();startGrammar();stats();
 })();
