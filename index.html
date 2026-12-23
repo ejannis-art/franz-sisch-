@@ -34,6 +34,7 @@
     <nav class="mode-tabs" aria-label="Lernbereich">
       <button class="mode-tab active" data-mode="vocab"><span>📚</span> Vokabeln</button>
       <button class="mode-tab" data-mode="grammar"><span>✏️</span> Grammatik</button>
+      <button class="mode-tab" data-mode="test"><span>📝</span> Probe-Tests</button>
     </nav>
 
     <section id="vocab-view" class="view">
@@ -69,6 +70,21 @@
           <label class="filter-label">Thema<select id="grammar-filter"><option value="all">Alle Themen</option><option value="de">Verb + de</option><option value="a">Verb + à</option><option value="none">Ohne Präposition</option><option value="neg">Verneinung</option></select></label>
           <p class="muted" id="grammar-instruction">Wähle die passende Ergänzung.</p><h3 id="grammar-question" class="grammar-question">J’arrête ___ jouer.</h3><div id="grammar-options" class="options"></div><div id="grammar-feedback" aria-live="polite"></div><button id="grammar-next" class="button button-primary hidden">Nächste Aufgabe →</button>
         </div>
+      </div>
+    </section>
+
+
+    <section id="test-view" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">ENTRAÎNEMENT À L’EXAMEN</p><h2>Probe-Test · Lückentext</h2></div><span class="count-badge">Unité 1</span></div>
+      <div class="test-intro panel"><div><p class="eyebrow">WIE IN EINER SCHULAUFGABE</p><h3>Setze die fehlenden Wörter ein.</h3><p class="muted">Bearbeite den Lückentext ohne Lösungshilfe. Am Ende bekommst du deine Punktzahl und kannst deine Antworten kontrollieren.</p></div><div class="test-symbol">📝</div></div>
+      <div class="test-controls panel"><label>Testlänge<select id="test-length"><option value="8">Kurzer Test · 8 Lücken</option><option value="12">Langer Test · 12 Lücken</option></select></label><button id="start-test" class="button button-primary">Neuen Probe-Test starten →</button></div>
+      <div id="test-work" class="test-paper panel hidden">
+        <div class="quiz-head"><strong>PROBE-TEST · VOCABULAIRE & GRAMMAIRE</strong><span id="test-progress-label" class="muted">0 / 8</span></div>
+        <div class="progress"><span id="test-progress"></span></div>
+        <p class="muted test-direction">Ergänze jeweils das passende französische Wort oder die passende Präposition.</p>
+        <div id="cloze-questions" class="cloze-questions"></div>
+        <div class="test-submit-row"><button id="submit-test" class="button button-primary">Test abgeben & auswerten</button></div>
+        <div id="test-results" aria-live="polite"></div>
       </div>
     </section>
 
