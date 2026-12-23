@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f46">
+  <meta name="description" content="Interaktiver Französisch-Trainer für Découvertes 3, Klasse 8. Vokabeln und Grammatik üben.">
+  <title>Salut! – Französisch Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Startseite"><span class="brand-mark">FR</span><span>Salut<span class="brand-dot">.</span></span></a>
+    <div class="top-meta">DÉCOUVERTES 3 <span>·</span> KLASSE 8</div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">TON ESPACE FRANÇAIS</p>
+        <h1>Bonjour!<br><span>Bereit für Französisch?</span></h1>
+        <p>Trainiere Vokabeln und Grammatik – in deinem Tempo und passend zu deinen Unités.</p>
+        <div class="hero-stats"><div><strong id="points">0</strong><span>Punkte</span></div><div><strong id="streak">0</strong><span>Richtige Antworten</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="book">📖</div><div class="floating-note note-one">Très bien!</div><div class="floating-note note-two">🇫🇷</div></div>
+    </section>
+
+    <section class="unit-panel panel">
+      <div><p class="eyebrow">DEIN LERNSTOFF</p><h2>Welche Unité lernst du?</h2><p class="muted">Wähle dein Kapitel aus Découvertes 3.</p></div>
+      <label class="select-wrap"><span class="sr-only">Unité auswählen</span><select id="unit-select"><option value="1">Unité 1 · Motivés ?</option><option value="2">Unité 2 · Demnächst</option><option value="3">Unité 3 · Demnächst</option></select></label>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Lernbereich">
+      <button class="mode-tab active" data-mode="vocab"><span>📚</span> Vokabeln</button>
+      <button class="mode-tab" data-mode="grammar"><span>✏️</span> Grammatik</button>
+    </nav>
+
+    <section id="vocab-view" class="view">
+      <div class="section-heading"><div><p class="eyebrow">MOTS ET EXPRESSIONS</p><h2>Vokabeltraining</h2></div><span class="count-badge" id="word-count">0 Wörter</span></div>
+      <div class="toolbar panel">
+        <label>Thema<select id="category-select"><option value="all">Alle Themen</option><option value="projets">Projekte & Pläne</option><option value="personnes">Menschen & Gefühle</option><option value="activites">Aktivitäten & Alltag</option><option value="autres">Weitere Wörter</option></select></label>
+        <label>Richtung<select id="direction-select"><option value="fr-de">Französisch → Deutsch</option><option value="de-fr">Deutsch → Französisch</option></select></label>
+      </div>
+      <div class="practice-switch"><button class="small-tab active" data-practice="cards">🃏 Lernkarten</button><button class="small-tab" data-practice="quiz">🎯 Quiz</button></div>
+      <div id="cards-panel" class="flashcard panel">
+        <div class="card-top"><span id="card-position">KARTE 1</span><span class="tag">LERNKARTE</span></div>
+        <div class="card-content"><p class="muted" id="card-instruction">Übersetze ins Deutsche</p><h3 id="card-front">un rêve</h3><p id="card-back" class="card-answer hidden">ein Traum</p></div>
+        <button id="reveal-card" class="button button-primary">Antwort anzeigen</button>
+        <div id="card-rating" class="rating-actions hidden"><button id="card-again" class="button button-quiet">↻ Nochmal üben</button><button id="card-known" class="button button-success">✓ Gewusst!</button></div>
+        <div class="card-navigation"><button id="card-prev" class="button button-quiet">← Zurück</button><button id="card-next" class="button button-quiet">Weiter →</button></div>
+      </div>
+      <div id="quiz-panel" class="quiz-panel panel hidden">
+        <div class="quiz-head"><strong>Vokabel-Quiz</strong><span id="quiz-position" class="muted">Frage 1 / 10</span></div><div class="progress"><span id="quiz-progress"></span></div>
+        <p class="muted quiz-prompt" id="quiz-prompt">Was bedeutet …?</p><h3 id="quiz-word" class="quiz-word">un rêve</h3><div id="quiz-options" class="options"></div><div id="quiz-feedback" aria-live="polite"></div><button id="quiz-next" class="button button-primary hidden">Nächste Frage →</button><button id="quiz-restart" class="button button-quiet full-width">Quiz neu starten</button>
+      </div>
+    </section>
+
+    <section id="grammar-view" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">GRAMMAIRE</p><h2>Grammatiktraining</h2></div><span class="count-badge">Unité 1</span></div>
+      <div class="grammar-layout">
+        <aside class="panel grammar-notes"><p class="eyebrow">MERKZETTEL</p><h3>Verb + Infinitiv</h3>
+          <div class="rule"><b>Mit DE</b><p>arrêter de, avoir envie de, essayer de, finir de, oublier de, proposer de, rêver de, risquer de</p></div>
+          <div class="rule"><b>Mit À</b><p>aider à, apprendre à, commencer à, continuer à, réussir à, servir à</p></div>
+          <div class="rule"><b>Ohne Präposition</b><p>adorer, aimer, aller, devoir, détester, il faut, pouvoir, préférer, savoir, vouloir</p></div>
+          <div class="rule"><b>Verneinung</b><p>ne … personne = niemand; ne … pas non plus = auch nicht; personne ne … = niemand …; rien ne … = nichts …</p></div>
+        </aside>
+        <div class="panel grammar-exercise"><div class="quiz-head"><strong>Übung</strong><span class="tag" id="grammar-number">AUFGABE 1</span></div>
+          <label class="filter-label">Thema<select id="grammar-filter"><option value="all">Alle Themen</option><option value="de">Verb + de</option><option value="a">Verb + à</option><option value="none">Ohne Präposition</option><option value="neg">Verneinung</option></select></label>
+          <p class="muted" id="grammar-instruction">Wähle die passende Ergänzung.</p><h3 id="grammar-question" class="grammar-question">J’arrête ___ jouer.</h3><div id="grammar-options" class="options"></div><div id="grammar-feedback" aria-live="polite"></div><button id="grammar-next" class="button button-primary hidden">Nächste Aufgabe →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-panel panel"><div class="progress-title"><div><p class="eyebrow">TES PROGRÈS</p><h2>Dein Lernfortschritt</h2></div><span class="trophy">🏆</span></div><div class="progress"><span id="overall-progress"></span></div><p class="muted" id="progress-caption">Starte eine Übung und sammle deine ersten Punkte.</p><button id="reset-progress" class="text-button">Fortschritt zurücksetzen</button></section>
+    <footer>Fait avec ❤️ pour apprendre le français. <span>Kein offizielles Produkt des Klett Verlags.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
