@@ -63,7 +63,7 @@
   }
   $("grammar-next").addEventListener("click",()=>{grammarIndex=(grammarIndex+1)%grammarDeck.length;renderGrammar()});
   $("grammar-filter").addEventListener("change",startGrammar);
-  document.querySelectorAll(".mode-tab").forEach(btn=>btn.addEventListener("click",()=>{const mode=btn.dataset.mode;document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b===btn));$("vocab-view").classList.toggle("hidden",mode!=="vocab");$("grammar-view").classList.toggle("hidden",mode!=="grammar");$("test-view").classList.toggle("hidden",mode!=="test")}));
+  document.querySelectorAll(".mode-tab").forEach(btn=>btn.addEventListener("click",()=>{const mode=btn.dataset.mode;document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b===btn));$("vocab-view").classList.toggle("hidden",mode!=="vocab");$("grammar-view").classList.toggle("hidden",mode!=="grammar");$("test-view").classList.toggle("hidden",mode!=="test");if(mode==="test"&&(!activeCloze.length||testFinished))startClozeTest()}));
   categorySelect.addEventListener("change",setupCards);directionSelect.addEventListener("change",()=>{renderCard();if(!$("quiz-panel").classList.contains("hidden"))startQuiz()});
   unitSelect.addEventListener("change",()=>{const available=Boolean(window.FRENCH_DATA.units[unitSelect.value]);if(!available){unitSelect.value="1";toast("Für diese Unité fehlen noch die Buchseiten.");return}setupCards();startGrammar();toast("Unité "+unitSelect.value+" ausgewählt")});
   $("reset-progress").addEventListener("click",()=>{points=0;correctTotal=0;stats();toast("Fortschritt zurückgesetzt")});
@@ -136,7 +136,7 @@
     result.append(heading,message);$("test-results").append(result);
     $("submit-test").textContent="Ausgewertet";toast("Probe-Test beendet: "+score+"/"+activeCloze.length+" richtig");
   }
-  $("start-test").addEventListener("click",startClozeTest);
+  $("test-length").addEventListener("change",()=>{if(!$("test-view").classList.contains("hidden"))startClozeTest()});
   $("submit-test").addEventListener("click",submitClozeTest);
 \n  setupCards();startGrammar();stats();
 })();
