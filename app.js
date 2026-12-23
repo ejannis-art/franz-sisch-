@@ -106,7 +106,7 @@
     $("test-progress-label").textContent=filled+" / "+inputs.length+" ausgefüllt";
     $("test-progress").style.width=(filled/inputs.length*100)+"%";
   }
-  function normalizeAnswer(s){return s.trim().toLocaleLowerCase("fr").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[.!?;:,]/g,"").replace(/\\s+/g," ")}
+  function normalizeAnswer(s){return s.trim().toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.!?;:,]/g,"").replace(/\s+/g," ")}
   function submitClozeTest(){
     if(testFinished)return;
     const inputs=[...document.querySelectorAll(".cloze-input")];let score=0;
