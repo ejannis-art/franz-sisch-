@@ -9,6 +9,7 @@ Eine responsive Lernwebsite zum Üben von Französisch auf dem Niveau der 8. Kla
 - Lernkarten in beide Übersetzungsrichtungen
 - Multiple-Choice-Vokabelquiz
 - Grammatikaufgaben mit direkter Rückmeldung
+- Probe-Tests mit Lückentexten, automatischer Auswertung und Lösungshinweisen
 - Merkkasten zu Verb + Infinitiv mit **de**, **à** und ohne Präposition sowie zur Verneinung
 - Responsive Darstellung für Tablet, Smartphone und Desktop
 
