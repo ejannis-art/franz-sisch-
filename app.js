@@ -69,25 +69,35 @@
   $("reset-progress").addEventListener("click",()=>{points=0;correctTotal=0;stats();toast("Fortschritt zurückgesetzt")});
 
   const clozeBank=[
-    {pre:"J’ai envie ",answer:"de",post:" faire du karaté.",hint:"avoir envie … + Infinitiv"},
-    {pre:"Nous commençons ",answer:"à",post:" travailler.",hint:"commencer … + Infinitiv"},
-    {pre:"Il veut ",answer:"réussir",post:" au concours.",hint:"Vokabel: Erfolg haben"},
-    {pre:"Je prends ",answer:"l’air",post:" après les cours.",hint:"Vokabel: an die frische Luft gehen"},
-    {pre:"Elle est de bonne ",answer:"humeur",post:" aujourd’hui.",hint:"Vokabel: guter Laune sein"},
-    {pre:"Tu dois ",answer:"continuer",post:" à apprendre.",hint:"Vokabel: weitermachen"},
-    {pre:"Je ne veux voir ",answer:"personne",post:".",hint:"Verneinung: niemanden"},
-    {pre:"Il rêve ",answer:"de",post:" devenir auteur.",hint:"rêver … + Infinitiv"},
-    {pre:"Nous ",answer:"partageons",post:" nos projets.",hint:"Vokabel: partager – teilen (nous-Form)"},
-    {pre:"Elle réussit ",answer:"à",post:" gagner le concours.",hint:"réussir … + Infinitiv"},
-    {pre:"Je suis de mauvaise ",answer:"humeur",post:".",hint:"Vokabel: schlechte Laune"},
-    {pre:"Personne ",answer:"ne",post:" me comprend.",hint:"Verneinung: niemand …"}
+    {pre:"Cette année, j’ai beaucoup de ",answer:"projets",post:".",hint:"projets = Projekte"},
+    {pre:"Mon grand ",answer:"rêve",post:" est de créer un groupe.",hint:"rêve = Traum"},
+    {pre:"Après la ",answer:"rentrée",post:", je veux commencer une nouvelle activité.",hint:"rentrée = Schuljahresbeginn"},
+    {pre:"J’ai envie ",answer:"de",post:" faire du karaté.",hint:"avoir envie de + Infinitiv"},
+    {pre:"Nous commençons ",answer:"à",post:" travailler ensemble.",hint:"commencer à + Infinitiv"},
+    {pre:"Elle continue ",answer:"à",post:" apprendre le français.",hint:"continuer à + Infinitiv"},
+    {pre:"Il arrête ",answer:"de",post:" jouer aux jeux vidéo.",hint:"arrêter de + Infinitiv"},
+    {pre:"Tu risques ",answer:"de",post:" rater le concours.",hint:"risquer de + Infinitiv"},
+    {pre:"Je veux ",answer:"réussir",post:" cette année.",hint:"réussir = Erfolg haben"},
+    {pre:"Après les cours, nous prenons ",answer:"l’air",post:" au parc.",hint:"prendre l’air = an die frische Luft gehen"},
+    {pre:"Aujourd’hui, Paul est de bonne ",answer:"humeur",post:".",hint:"être de bonne humeur = guter Laune sein"},
+    {pre:"Ce projet est très ",answer:"important",post:" pour moi.",hint:"important = wichtig"},
+    {pre:"Je ne connais ",answer:"personne",post:" dans ce groupe.",hint:"ne … personne = niemanden"},
+    {pre:"",answer:"Personne",post:" ne veut arrêter le projet.",hint:"Personne ne … = Niemand …"},
+    {pre:"Je ne veux ",answer:"rien",post:" oublier.",hint:"ne … rien = nichts"},
+    {pre:"Moi, je ne suis pas stressé. Et toi ? – Moi ",answer:"non plus",post:".",hint:"ne … pas non plus = auch nicht"},
+    {pre:"Nous ",answer:"partageons",post:" nos idées avec la classe.",hint:"partager – nous partageons"},
+    {pre:"Elle ",answer:"rêve",post:" de devenir auteure.",hint:"rêver de = davon träumen"},
+    {pre:"Mes amis sont très ",answer:"motivés",post:" pour le concours.",hint:"motivés = motiviert (Plural)"},
+    {pre:"À mon ",answer:"avis",post:", le français est intéressant.",hint:"à mon avis = meiner Meinung nach"},
+    {pre:"Il faut ",answer:"continuer",post:" à apprendre pour progresser.",hint:"continuer à faire qc = weitermachen"},
+    {pre:"Nous avons beaucoup d’",answer:"énergie",post:" aujourd’hui.",hint:"énergie = Energie"}
   ];
   let activeCloze=[],testFinished=false;
   function startClozeTest(){
     const count=Number($("test-length").value);
     activeCloze=shuffle(clozeBank).slice(0,count);testFinished=false;
     $("test-results").innerHTML="";$("submit-test").disabled=false;$("submit-test").classList.remove("hidden");
-    $("test-progress-label").textContent="0 / "+activeCloze.length;$("test-progress").style.width="0%";
+    $("test-progress-label").textContent="0 / "+activeCloze.length+" ausgefüllt";$("test-progress").style.width="0%";
     $("cloze-questions").innerHTML="";
     activeCloze.forEach((q,i)=>{
       const row=document.createElement("div");row.className="cloze-row";
@@ -122,7 +132,7 @@
     const percent=Math.round(score/activeCloze.length*100);
     const result=document.createElement("div");result.className="test-score";
     const heading=document.createElement("h3");heading.textContent=score+" von "+activeCloze.length+" richtig – "+percent+" %";
-    const message=document.createElement("p");message.textContent=percent>=85?"Excellent ! Sehr gut vorbereitet.":percent>=60?"Bien joué ! Schau dir die markierten Lücken noch einmal an.":"Weiter üben lohnt sich – lies die Hinweise und starte einen neuen Versuch.";
+    const message=document.createElement("p");message.textContent=percent>=85?"Excellent ! Sehr gut vorbereitet.":percent>=60?"Bien joué ! Schau dir die markierten Lücken noch einmal an.":"Weiter üben lohnt sich – lies die Lösungen und starte einen neuen Versuch.";
     result.append(heading,message);$("test-results").append(result);
     $("submit-test").textContent="Ausgewertet";toast("Probe-Test beendet: "+score+"/"+activeCloze.length+" richtig");
   }
